@@ -198,3 +198,24 @@ html.intro-active{overflow:hidden}.company-intro{position:fixed;inset:0;width:10
 .venture-folio{--accent:#D5BE86;--muted:#CFD7CB;background:linear-gradient(120deg,#123C2D,#162D24);border-color:#52674D}.venture-folio .venture-identity{border-color:#52674D}.venture-folio-icon{width:80px;height:80px;margin-top:26px}.venture-folio .venture-identity h3{margin-top:18px;font-size:51px}.venture-folio .venture-category{color:#CFD7CB}.venture-folio .venture-identity .status-label{animation:none;color:#D5BE86}.venture-folio .venture-description>p:first-child{color:#FFF7EA}.venture-folio .project-availability{color:#CFD7CB}.venture-folio .venture-lines i{border-color:#D5BE8640}.venture-folio:hover{border-color:#D5BE86}
 
 .venture-diner{--accent:#2BE4F0;--muted:#D1C9D3;background:linear-gradient(115deg,#2B1018f2,#111B2Be8),url('./dead-end-diner/desert.webp') center/cover;border-color:#67333A}.venture-diner-logo{width:345px;max-width:100%;height:auto;margin:23px 0 21px;filter:drop-shadow(0 0 12px #FF2D4640)}.venture-diner .venture-category,.venture-diner .status-label{color:#F3C894}.venture-diner .status-label{animation:none}.venture-diner .venture-description>p:first-child{color:#F4EFE6}.venture-diner .venture-description>.button{border-color:#2BE4F088}.venture-diner:hover{border-color:#FF2D46;box-shadow:0 0 28px #FF2D461a}
+
+/* Project shortcuts and a low-intensity fluorescent sign effect. */
+.project-jump-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 25px}
+.project-jump-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #454951;border-radius:5px;font-size:13px;color:#D8DCE2;transition:border-color .25s,color .25s}
+.project-jump-links a:hover,.project-jump-links a:focus-visible{border-color:#C6A76B;color:#F3D9A5}
+.project-jump-links a:last-child{border-color:#9B4149;color:#FFB7B9;background:#35191D}
+.project-jump-links a:last-child:hover,.project-jump-links a:last-child:focus-visible{border-color:#2BE4F0;color:#B5F9FC}
+.venture-card[id]{scroll-margin-top:110px}
+.venture-diner{isolation:isolate;border-color:#A64B55;background:linear-gradient(115deg,#370F1BDD,#111B2BE8),url('./dead-end-diner/desert.webp') center/cover}
+.venture-diner::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 17% 55%,#FF2D4629,transparent 55%),radial-gradient(ellipse at 85% 60%,#2BE4F019,transparent 48%);animation:diner-ambient-light 10s ease-in-out infinite}
+.venture-diner::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;border:1px solid #FF2D46;box-shadow:inset 0 0 24px #FF2D4626;animation:diner-border-light 9s ease-in-out infinite}
+.venture-diner .venture-identity{border-color:#82434C}
+.venture-diner .project-availability{color:#D1C9D3}
+.venture-diner-logo{animation:diner-neon-flicker 11s ease-in-out infinite;display:block}
+.venture-diner .venture-description>.button{background:#6B202B;border-color:#B85B65;color:#FFF3E8}
+.venture-diner .venture-description>.button:hover{background:#2BE4F0;border-color:#2BE4F0;color:#120E10}
+@keyframes diner-neon-flicker{0%,100%{opacity:1;filter:brightness(1) drop-shadow(0 0 12px #FF2D4650)}25%{opacity:.97;filter:brightness(.96) drop-shadow(0 0 7px #FF2D4630)}42%{opacity:1;filter:brightness(1.05) drop-shadow(0 0 17px #FF2D4660)}43.5%{opacity:.91;filter:brightness(.92) drop-shadow(0 0 5px #FF2D4620)}46%,72%{opacity:1;filter:brightness(1.06) drop-shadow(0 0 18px #FF2D4665)}80%{opacity:.97;filter:brightness(.97) drop-shadow(0 0 9px #FF2D4640)}}
+@keyframes diner-ambient-light{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes diner-border-light{0%,100%{opacity:.48;border-color:#FF2D46;box-shadow:inset 0 0 24px #FF2D4626}50%{opacity:.8;border-color:#2BE4F0;box-shadow:inset 0 0 24px #2BE4F023}}
+.motion-suspended .venture-diner-logo,.motion-suspended .venture-diner::before,.motion-suspended .venture-diner::after{animation-play-state:paused}
+@media(max-width:600px){.project-jump-links{gap:6px}.project-jump-links a{padding:8px 10px;font-size:12px}.venture-diner-logo{margin:20px 0}.venture-diner .venture-description>.button{min-height:44px}}

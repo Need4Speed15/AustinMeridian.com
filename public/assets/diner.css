@@ -48,3 +48,14 @@
 @media(max-width:900px){.diner-hero-grid,.diner-shift-grid{grid-template-columns:1fr;gap:28px}.diner-hero-grid{padding-block:45px}.diner-features{grid-template-columns:1fr}.diner-section{padding-block:52px}.diner-dark .diner-section{padding-block:65px}}
 @media(max-width:600px){.diner-gallery,.diner-ending{grid-template-columns:1fr}.diner-ending>img{width:110px}.diner-nav .container{gap:0 18px}.diner-ticket{padding:22px}.theme-diner main p:not(.eyebrow){font-size:16px}.diner-actions{gap:14px}.diner-dark{background-position:65% center}}
 @media(prefers-reduced-motion:reduce){.diner-wordmark{animation:none}.diner-gallery img{transition:none}.diner-gallery a:hover img{transform:none}}
+
+/* The roadside sign has restrained voltage dips without flashing or movement. */
+.diner-wordmark{animation:diner-neon-flicker 11s ease-in-out infinite}
+.diner-hero{position:relative;isolation:isolate}
+.diner-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 26% 39%,#FF2D4625,transparent 55%),radial-gradient(ellipse at 80% 50%,#2BE4F01A,transparent 45%);animation:diner-ambient-light 10s ease-in-out infinite}
+.diner-hero-shot{animation:diner-frame-glow 10s ease-in-out infinite}
+.diner-dark{position:relative;isolation:isolate}
+.diner-dark::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent 38%,#FF8A1F14 67%,transparent 90%);animation:diner-ambient-light 12s ease-in-out infinite}
+@keyframes diner-frame-glow{0%,100%{border-color:#8C7674;box-shadow:0 15px 35px #0006,0 0 18px #FF2D4618}50%{border-color:#70BAD0;box-shadow:0 15px 35px #0006,0 0 26px #2BE4F025}}
+.motion-suspended .diner-wordmark,.motion-suspended .diner-hero::before,.motion-suspended .diner-hero-shot,.motion-suspended .diner-dark::before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.diner-wordmark,.diner-hero::before,.diner-hero-shot,.diner-dark::before{animation:none}}

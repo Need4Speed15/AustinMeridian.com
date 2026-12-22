@@ -1,0 +1,61 @@
+@font-face{font-family:Diner Sign;src:url('./dead-end-diner/BebasNeue-Regular.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Diner Menu;src:url('./dead-end-diner/BarlowCondensed-BoldItalic.ttf') format('truetype');font-weight:700;font-style:italic;font-display:swap}
+.theme-diner main{--accent:#2BE4F0;--text:#F4EFE6;--muted:#B9B2C2;background:#0B0910;color:var(--text);overflow-wrap:anywhere}
+.theme-diner main h2,.theme-diner main h3{font-family:'Diner Sign','Arial Narrow',sans-serif;font-weight:400;letter-spacing:.025em;line-height:1.05}
+.theme-diner main h2{font-size:clamp(38px,5.2vw,72px);margin:16px 0 20px}
+.theme-diner main h2 em{color:#2BE4F0;font-style:normal}
+.theme-diner main h3{font-size:32px;margin-bottom:12px}
+.theme-diner main p:not(.eyebrow){font-size:17px;line-height:1.75;color:#D1C9D3;max-width:740px}
+.theme-diner main .eyebrow{color:#F3C894;letter-spacing:.14em;font-size:13px}
+.diner-hero{background:radial-gradient(ellipse at 25% 30%,#4b171f87,transparent 65%),linear-gradient(115deg,#0B0910,#111B2B);border-bottom:1px solid #FF2D46}
+.diner-hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:45px;align-items:center;padding-block:68px}
+.diner-wordmark{width:100%;max-width:560px;height:auto;filter:drop-shadow(0 0 14px #FF2D4655);animation:diner-ignite .6s ease-out both}
+.diner-hero-copy h2{font-size:clamp(38px,4vw,58px);margin-top:8px}
+.diner-actions{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.diner-button{background:#F3C894;color:#120E10;border:1px solid #F3C894;font-family:'Diner Menu',sans-serif;font-size:19px;font-weight:700;font-style:italic;min-height:46px;white-space:normal;line-height:1.2}
+.diner-button:hover{background:#2BE4F0;color:#120E10;border-color:#2BE4F0;box-shadow:0 0 25px #2BE4F044}
+.diner-status{color:#F3C894;font-size:14px;letter-spacing:.07em;text-transform:uppercase}
+.diner-hero-shot,.diner-photo,.diner-gallery figure{margin:0;min-width:0;background:#1A1522;border:1px solid #8C7674;border-radius:8px;overflow:hidden;box-shadow:0 15px 35px #0006}
+.diner-hero-shot img,.diner-photo img,.diner-gallery img{display:block;width:100%;height:auto}
+.theme-diner figcaption{padding:12px 16px;color:#D1C9D3;font-size:13px;line-height:1.5}
+.diner-checker{height:14px;background:conic-gradient(#B02824 25%,#EFE5CF 0 50%,#B02824 0 75%,#EFE5CF 0) 0 0/28px 28px}
+.diner-nav{background:#1A1522;border-bottom:1px solid #57454f}
+.diner-nav .container{display:flex;gap:12px 30px;flex-wrap:wrap;padding-block:8px}
+.diner-nav a{min-height:44px;display:flex;align-items:center;color:#F3C894;font-size:14px}
+.diner-nav a:hover{color:#2BE4F0}
+.diner-section{padding-block:78px;scroll-margin-top:90px}
+.diner-section-intro{margin-bottom:36px}
+.diner-shift-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:start}
+.diner-ticket{background:#EFE5CF;color:#26211D;padding:30px;border-top:6px solid #B4232C;border-radius:4px}
+.theme-diner main .diner-ticket .eyebrow{color:#9D242B}
+.diner-ticket ul{padding:0;list-style:none;margin:15px 0 0}
+.diner-ticket li{border-top:1px dashed #A79275;padding:14px 0;display:grid;gap:6px}
+.diner-ticket li span{line-height:1.65;font-size:15px;color:#524237}
+.diner-dark{background:linear-gradient(90deg,#0B0910f5,#0B0910bb 55%,#0B091060),url('./dead-end-diner/desert.webp') center/cover;border-block:1px solid #71302D}
+.diner-dark .diner-section{padding-block:100px}
+.theme-diner main .diner-content-note{margin-top:25px;color:#F3C894;font-size:14px}
+.diner-features,.diner-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.diner-features article{padding:25px;border:1px solid #594649;border-top:2px solid #FF2D46;background:#1A1522}
+.diner-media{background:#15111B;border-block:1px solid #413740}
+.diner-gallery{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:30px}
+.diner-gallery a{display:block;overflow:hidden}
+.diner-gallery img{transition:transform .35s ease}
+.diner-gallery a:hover img{transform:scale(1.025)}
+.diner-ending{display:grid;grid-template-columns:190px 1fr;gap:38px;align-items:center}
+.diner-ending>img{width:100%;height:auto}
+.theme-diner main a:focus-visible{outline:2px solid #2BE4F0;outline-offset:5px}
+@keyframes diner-ignite{from{opacity:.8;filter:drop-shadow(0 0 1px #FF2D4620)}to{opacity:1;filter:drop-shadow(0 0 14px #FF2D4655)}}
+@media(max-width:900px){.diner-hero-grid,.diner-shift-grid{grid-template-columns:1fr;gap:28px}.diner-hero-grid{padding-block:45px}.diner-features{grid-template-columns:1fr}.diner-section{padding-block:52px}.diner-dark .diner-section{padding-block:65px}}
+@media(max-width:600px){.diner-gallery,.diner-ending{grid-template-columns:1fr}.diner-ending>img{width:110px}.diner-nav .container{gap:0 18px}.diner-ticket{padding:22px}.theme-diner main p:not(.eyebrow){font-size:16px}.diner-actions{gap:14px}.diner-dark{background-position:65% center}}
+@media(prefers-reduced-motion:reduce){.diner-wordmark{animation:none}.diner-gallery img{transition:none}.diner-gallery a:hover img{transform:none}}
+
+/* The roadside sign has restrained voltage dips without flashing or movement. */
+.diner-wordmark{animation:diner-neon-flicker 11s ease-in-out infinite}
+.diner-hero{position:relative;isolation:isolate}
+.diner-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 26% 39%,#FF2D4625,transparent 55%),radial-gradient(ellipse at 80% 50%,#2BE4F01A,transparent 45%);animation:diner-ambient-light 10s ease-in-out infinite}
+.diner-hero-shot{animation:diner-frame-glow 10s ease-in-out infinite}
+.diner-dark{position:relative;isolation:isolate}
+.diner-dark::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent 38%,#FF8A1F14 67%,transparent 90%);animation:diner-ambient-light 12s ease-in-out infinite}
+@keyframes diner-frame-glow{0%,100%{border-color:#8C7674;box-shadow:0 15px 35px #0006,0 0 18px #FF2D4618}50%{border-color:#70BAD0;box-shadow:0 15px 35px #0006,0 0 26px #2BE4F025}}
+.motion-suspended .diner-wordmark,.motion-suspended .diner-hero::before,.motion-suspended .diner-hero-shot,.motion-suspended .diner-dark::before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.diner-wordmark,.diner-hero::before,.diner-hero-shot,.diner-dark::before{animation:none}}
