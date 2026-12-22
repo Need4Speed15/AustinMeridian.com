@@ -25,9 +25,10 @@
 .nfc-panel-label{display:flex;gap:8px;justify-content:space-between;color:#CFC8B8;font-size:11px;padding-bottom:20px}
 .nfc-panel-label span:last-child{color:#FFA788}
 .nfc-traces{position:absolute;inset:20% -20% 16%;pointer-events:none;z-index:-1;transform:rotate(-11deg)}
-.nfc-traces i{position:absolute;inset:0;border:1px solid #FF784D75;border-radius:54px;box-shadow:0 0 20px #FF784D14;animation:workshop-trace 3s ease-out 2}
-.nfc-traces i:nth-child(2){inset:6%;animation-delay:.14s}.nfc-traces i:nth-child(3){inset:12%;animation-delay:.28s}.nfc-traces i:nth-child(4){inset:18%;animation-delay:.42s}
-@keyframes workshop-trace{0%,100%{opacity:.65}50%{opacity:1;box-shadow:0 0 24px #FF784D59}}
+.nfc-traces i{position:absolute;inset:0;border:1px solid #FF784D80;border-radius:54px;opacity:.44;--scan-delay:.75s}
+.nfc-traces i:nth-child(2){inset:6%;--scan-delay:.5s}
+.nfc-traces i:nth-child(3){inset:12%;--scan-delay:.25s}
+.nfc-traces i:nth-child(4){inset:18%;--scan-delay:0s}
 .nfc-hero-screen,.nfc-flow-card figure,.nfc-tool-grid figure,.nfc-contact-screen,.nfc-gallery-grid figure{margin:0;min-width:0;text-align:center}
 .nfc-hero-screen a,.nfc-flow-card figure a,.nfc-tool-grid figure a,.nfc-contact-screen a,.nfc-gallery-grid figure a{display:block;margin-inline:auto;border:1px solid #CEC7B9;border-radius:12px;overflow:hidden;max-width:100%;background:#F2EEE5;box-shadow:0 12px 30px #17171226;transition:box-shadow .2s,transform .2s}
 .nfc-hero-screen a{width:242px;max-width:100%;border:4px solid #494A3F;border-radius:16px;box-shadow:0 15px 34px #0009}

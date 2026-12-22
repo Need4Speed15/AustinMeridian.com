@@ -236,7 +236,22 @@ html.intro-active{overflow:hidden}.company-intro{position:fixed;inset:0;width:10
 .venture-nfc .venture-description>.button{background:#FF784D;color:#34180E;border-color:#FF784D}
 .venture-nfc .venture-description>.button:hover{background:#FFAA8E;color:#34180E;border-color:#FFAA8E}
 .venture-nfc:hover{border-color:#FF784D}
-.nfc-card-traces{position:absolute;z-index:0;pointer-events:none;inset:auto -10% -65% 50%;height:150%;transform:rotate(-12deg);opacity:.5}
-.nfc-card-traces i{position:absolute;inset:0;border:1px solid #FF784D55;border-radius:60px;transition:box-shadow .3s,border-color .3s}.nfc-card-traces i:nth-child(2){inset:6%}.nfc-card-traces i:nth-child(3){inset:12%}
-.venture-nfc:hover .nfc-card-traces i,.venture-nfc:focus-within .nfc-card-traces i{border-color:#FF784D90;box-shadow:0 0 14px #FF784D30}
+
 @media(max-width:600px){.venture-nfc-brand{gap:14px;margin:23px 0}.venture-nfc-brand img{width:64px;height:64px}.venture-nfc .venture-nfc-brand h3{font-size:clamp(26px,8vw,40px)}.venture-nfc .venture-description>.button{min-height:44px}}
+
+/* NFC antenna waves travel from the innermost trace to the outer edge. */
+.nfc-card-traces{position:absolute;z-index:0;pointer-events:none;inset:9% -18% -38% 45%;transform:rotate(-12deg);opacity:.78}
+.nfc-card-traces i{position:absolute;inset:0;border:1px solid #FF784D80;border-radius:60px;opacity:.44;--scan-delay:.75s}
+.nfc-card-traces i:nth-child(2){inset:7%;--scan-delay:.5s}
+.nfc-card-traces i:nth-child(3){inset:14%;--scan-delay:.25s}
+.nfc-card-traces i:nth-child(4){inset:21%;--scan-delay:0s}
+[data-motion=running] .motion-scene.is-active :is(.nfc-card-traces,.nfc-traces) i{animation:workshop-antenna-wave 4.2s ease-in-out var(--scan-delay) infinite}
+@keyframes workshop-antenna-wave{
+  0%,100%{opacity:.44;transform:scale(1);border-color:#FF784D80;box-shadow:0 0 6px #FF784D10}
+  13%{opacity:1;transform:scale(1.025);border-color:#FFA788;box-shadow:0 0 13px #FF784D66,inset 0 0 8px #FF784D26}
+  36%,85%{opacity:.44;transform:scale(1);border-color:#FF784D80;box-shadow:0 0 6px #FF784D10}
+}
+.venture-nfc:hover .nfc-card-traces,.venture-nfc:focus-within .nfc-card-traces{opacity:1}
+.motion-suspended :is(.nfc-card-traces,.nfc-traces) i{animation-play-state:paused!important}
+@media(max-width:600px){.nfc-card-traces{inset:8% -45% 10% 30%;opacity:.55}}
+@media(prefers-reduced-motion:reduce){.nfc-card-traces i,.nfc-traces i{animation:none!important;transform:none}}
