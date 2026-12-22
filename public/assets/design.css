@@ -203,8 +203,8 @@ html.intro-active{overflow:hidden}.company-intro{position:fixed;inset:0;width:10
 .project-jump-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 25px}
 .project-jump-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #454951;border-radius:5px;font-size:13px;color:#D8DCE2;transition:border-color .25s,color .25s}
 .project-jump-links a:hover,.project-jump-links a:focus-visible{border-color:#C6A76B;color:#F3D9A5}
-.project-jump-links a:last-child{border-color:#9B4149;color:#FFB7B9;background:#35191D}
-.project-jump-links a:last-child:hover,.project-jump-links a:last-child:focus-visible{border-color:#2BE4F0;color:#B5F9FC}
+.project-jump-links a[href="#dead-end-diner-card"]{border-color:#9B4149;color:#FFB7B9;background:#35191D}
+.project-jump-links a[href="#dead-end-diner-card"]:hover,.project-jump-links a[href="#dead-end-diner-card"]:focus-visible{border-color:#2BE4F0;color:#B5F9FC}
 .venture-card[id]{scroll-margin-top:110px}
 .venture-diner{isolation:isolate;border-color:#A64B55;background:linear-gradient(115deg,#370F1BDD,#111B2BE8),url('./dead-end-diner/desert.webp') center/cover}
 .venture-diner::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 17% 55%,#FF2D4629,transparent 55%),radial-gradient(ellipse at 85% 60%,#2BE4F019,transparent 48%);animation:diner-ambient-light 10s ease-in-out infinite}
@@ -219,3 +219,24 @@ html.intro-active{overflow:hidden}.company-intro{position:fixed;inset:0;width:10
 @keyframes diner-border-light{0%,100%{opacity:.48;border-color:#FF2D46;box-shadow:inset 0 0 24px #FF2D4626}50%{opacity:.8;border-color:#2BE4F0;box-shadow:inset 0 0 24px #2BE4F023}}
 .motion-suspended .venture-diner-logo,.motion-suspended .venture-diner::before,.motion-suspended .venture-diner::after{animation-play-state:paused}
 @media(max-width:600px){.project-jump-links{gap:6px}.project-jump-links a{padding:8px 10px;font-size:12px}.venture-diner-logo{margin:20px 0}.venture-diner .venture-description>.button{min-height:44px}}
+
+/* NFC Workshop's home-card identity and restrained copper antenna accents. */
+@font-face{font-family:'Workshop Display';src:url('./nfc-workshop/SpaceGrotesk_700Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+.project-jump-links a[href="#nfc-workshop-card"]{border-color:#A74B30;color:#FFA788;background:#3A261D}
+.project-jump-links a[href="#nfc-workshop-card"]:hover,.project-jump-links a[href="#nfc-workshop-card"]:focus-visible{border-color:#FF784D;color:#FFF1DF}
+.venture-nfc{--accent:#FF784D;--muted:#C5BCAD;isolation:isolate;background:linear-gradient(120deg,#292B25,#1C1D18 72%);border-color:#575950;color:#F3EBDC}
+.venture-nfc .venture-identity{border-color:#575950}.venture-nfc .venture-category,.venture-nfc .venture-number{color:#CFC8B8}
+.venture-nfc-brand{display:flex;gap:20px;align-items:center;margin:25px 0;max-width:100%}
+.venture-nfc-brand img{width:96px;height:96px;border:1px solid #575950;border-radius:11px;flex-shrink:0}
+.venture-nfc .venture-nfc-brand h3{font:700 clamp(31px,4.1vw,56px)/1.04 'Workshop Display',system-ui,sans-serif;color:#F3EBDC;letter-spacing:-.06em;margin:0;min-width:0;overflow-wrap:normal}
+.venture-nfc-brand h3 span{display:block;color:#FF784D}
+.venture-nfc .venture-identity .status-label{animation:none;color:#FFA788;white-space:normal;line-height:1.6}
+.venture-nfc .venture-description>p:first-child{color:#F3EBDC}
+.venture-nfc .project-availability{color:#C5BCAD}
+.venture-nfc .venture-description>.button{background:#FF784D;color:#34180E;border-color:#FF784D}
+.venture-nfc .venture-description>.button:hover{background:#FFAA8E;color:#34180E;border-color:#FFAA8E}
+.venture-nfc:hover{border-color:#FF784D}
+.nfc-card-traces{position:absolute;z-index:0;pointer-events:none;inset:auto -10% -65% 50%;height:150%;transform:rotate(-12deg);opacity:.5}
+.nfc-card-traces i{position:absolute;inset:0;border:1px solid #FF784D55;border-radius:60px;transition:box-shadow .3s,border-color .3s}.nfc-card-traces i:nth-child(2){inset:6%}.nfc-card-traces i:nth-child(3){inset:12%}
+.venture-nfc:hover .nfc-card-traces i,.venture-nfc:focus-within .nfc-card-traces i{border-color:#FF784D90;box-shadow:0 0 14px #FF784D30}
+@media(max-width:600px){.venture-nfc-brand{gap:14px;margin:23px 0}.venture-nfc-brand img{width:64px;height:64px}.venture-nfc .venture-nfc-brand h3{font-size:clamp(26px,8vw,40px)}.venture-nfc .venture-description>.button{min-height:44px}}

@@ -8,10 +8,15 @@ const root=resolve(import.meta.dirname,'../dist');
 async function walk(dir){const result=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=resolve(dir,e.name);if(e.isDirectory())result.push(...await walk(p));else result.push(p);}return result;}
 const files=await walk(root);
 const htmlFiles=files.filter(p=>extname(p)==='.html');
-assert.equal(htmlFiles.length,12,'Expected eleven project/resource pages and one 404 page');
+const sitemap=await readFile(resolve(root,'sitemap.xml'),'utf8');
+const publicUrls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
+assert.equal(publicUrls.length,new Set(publicUrls).size,'No duplicate sitemap entries');
+assert.equal(htmlFiles.length,publicUrls.length+1,'Expected the indexable sitemap pages and one 404 page');
 const ids=new Map();
 for(const file of htmlFiles){
   const html=await readFile(file,'utf8');
+  const canonical=html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+  assert.equal(publicUrls.includes(canonical),!file.endsWith('404.html'),`Sitemap must contain every public page and exclude the 404: ${file}`);
   const found=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(found.length,new Set(found).size,`Duplicate ID in ${file}`);
   ids.set(file,new Set(found));
@@ -34,6 +39,7 @@ for(const file of htmlFiles){
     const targetUrl=new URL(ref,pageUrl);
     let target=resolve(root,'.'+decodeURIComponent(targetUrl.pathname));
     if((await stat(target)).isDirectory())target=resolve(target,'index.html');
+    assert((await stat(target)).isFile(),`Missing target for ${ref} in ${file}`);
     if(targetUrl.hash){const targetHtml=await readFile(target,'utf8');assert(targetHtml.includes(`id="${targetUrl.hash.slice(1)}"`),`Broken anchor ${ref} in ${file}`);}
   }
   if(file.endsWith('privacy\\index.html')||file.endsWith('delete-account\\index.html')||file.includes('/privacy/')||file.includes('/delete-account/')){
